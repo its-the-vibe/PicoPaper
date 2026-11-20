@@ -155,6 +155,7 @@ class Menu:
             "Exit",
         ]
         self.current_option = 0
+        self.voltage = util.read_battery_voltage()
 
     def show(self):
         self.update_base_buffer()
@@ -168,6 +169,8 @@ class Menu:
         epd.image1Gray_Portrait.text('Menu', 10, 10, 0x00)
         for i, option in enumerate(self.options):
             epd.image1Gray_Portrait.text(f'  {option}', 10, 30 + i * 20, 0x00)
+        # display near the bottom
+        epd.image1Gray_Portrait.text(f'{self.voltage:.2f} V', 10, waveshare.EPD_HEIGHT - 20, 0x00)
 
     def show_selection(self):
         self.update_base_buffer()
