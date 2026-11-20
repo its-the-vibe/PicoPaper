@@ -23,12 +23,13 @@ class Wifi:
         return self.wlan.isconnected()
 
     def disconnect(self, flash=False):
-        self.wlan.disconnect()
-        self.wlan.active(False)
-
         if flash:
             for _ in range(6):
                 self.led.toggle()
                 time.sleep(1)
 
             self.led.off()
+
+        self.wlan.disconnect()
+        self.wlan.active(False)
+
